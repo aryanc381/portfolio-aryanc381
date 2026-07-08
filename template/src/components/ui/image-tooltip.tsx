@@ -25,7 +25,10 @@ export default function ImageTooltip({
   const mouseRef = useRef({ x: 0, y: 0 });
   const currentPos = useRef({ x: 0, y: 0 });
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const getPosition = (x: number, y: number) => {
     const w = 320,

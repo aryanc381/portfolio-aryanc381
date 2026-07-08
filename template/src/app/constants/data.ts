@@ -8,7 +8,7 @@ const DOMAIN = "yourdomain.com";
 export const BASE_URL = `https://${DOMAIN}`;
 
 export const ABOUT_ME = {
-  name: "Your Name",
+  name: "Aryan",
   title: "Full Stack Developer",
   location: "City, India",
   email: "you@example.com",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FiSun, FiMoon } from "react-icons/fi";
 
 export default function ThemeToggle() {
@@ -10,9 +10,12 @@ export default function ThemeToggle() {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
-  const animateTheme = () => {
+  const animateTheme = useCallback(() => {
     // @ts-ignore
     if (!document.startViewTransition) return setTheme(nextTheme);
 
@@ -36,7 +39,7 @@ export default function ThemeToggle() {
           }
         );
       });
-  };
+  }, [nextTheme, resolvedTheme, setTheme]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -59,7 +62,7 @@ export default function ThemeToggle() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [nextTheme, setTheme]);
+  }, [animateTheme]);
 
   if (!mounted)
     return (

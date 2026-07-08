@@ -7,6 +7,7 @@ import Skills from "@/components/sections/skills";
 import Projects from "@/components/sections/projects";
 import Experience from "@/components/sections/experience";
 import Education from "@/components/sections/education";
+import Blog from "@/components/sections/blog";
 import Contact from "@/components/sections/contact";
 import Footer from "@/components/sections/footer";
 import Testimonials from "@/components/sections/testimonials";
@@ -22,6 +23,7 @@ export default function Home() {
     <Experience key="experience" />,
     <Education key="education" />,
     <Projects key="projects" />,
+    <Blog key="blog" />,
     <Skills key="skills" />,
     <Testimonials key="testimonials" />,
     <Contact key="contact" />,

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SKILLS } from "@/app/constants/data";
 
 const Skills = () => (
@@ -16,7 +17,7 @@ const Skills = () => (
             title={skill}
             className="w-10 h-10 rounded-full flex items-center justify-center"
           >
-            <img
+            <Image
               src={`https://skillicons.dev/icons?i=${skill}`}
               alt={skill}
               width={32}

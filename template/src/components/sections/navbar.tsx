@@ -6,8 +6,9 @@ import { ABOUT_ME } from "@/app/constants/data";
 const STAGGER = 30;
 
 const navItems = [
-  { name: "skills", href: "#skills" },
   { name: "projects", href: "#projects" },
+  { name: "blog", href: "#blog" },
+  { name: "skills", href: "#skills" },
   { name: "contact", href: "#contact" },
 ];
 
@@ -25,7 +26,7 @@ export default function Navbar() {
     <nav className="py-2 px-4">
       <div className="flex items-center justify-between">
         <Link href="/" className="text-lg font-semibold text-foreground">
-          {ABOUT_ME.name.split(" ")[0].toLowerCase()}.
+          {ABOUT_ME.name}
         </Link>
 
         <div className="hidden md:flex items-center justify-end flex-1 gap-6">

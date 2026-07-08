@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import { Analytics } from "@vercel/analytics/next";
@@ -14,12 +13,6 @@ import {
   USER_NAMES,
   EDUCATION,
 } from "./constants/data";
-
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  preload: true,
-});
 
 export const metadata: Metadata = {
   title: {
@@ -102,7 +95,6 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={bricolage.variable}
       suppressHydrationWarning
       style={{ colorScheme: "dark light" }}
     >
@@ -173,7 +165,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${bricolage.className} antialiased`}
+        className="font-sans antialiased"
         suppressHydrationWarning
       >
         <ThemeProvider
